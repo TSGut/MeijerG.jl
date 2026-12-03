@@ -15,7 +15,7 @@ from `Bessels.jl`.
 - Supports `Float32`, `Float64`, `BigFloat`, and their complex versions.
 - Supports both full-index and split-parameter calling conventions.
 - Includes a formatter macro to convert Julia `meijerg()` calls to plaintext, LaTeX and Wolfram Mathematica compatible forms.
-- Uses automatic reductions for common special cases and guarded log-ratio jets for supported active-pole confluence.
+- Uses automatic reductions for common special cases and guarded log-ratio jets for supported active-pole confluence, as described in [Gutleb (2026)](https://arxiv.org/abs/2612.03037).
 - Evaluates ill-conditioned residue sums in double-double working precision by default (without use of `BigFloat`).
 - Exported evaluation modes:
   - `meijerg(...)`: Recommended polyalgorithm API with reductions, log-ratio jets, Slater, and contour fallback
@@ -85,6 +85,39 @@ Pass complex input explicitly when you want the complex branch:
 using MeijerG
 
 meijerg((), (1, 0), 2, 0, -1.0 + 0im)
+```
+
+## Citing
+
+If you use `MeijerG.jl` in your research, please cite the method paper describing the
+log-ratio jet treatment of confluent and near-confluent poles:
+
+```bibtex
+@misc{gutleb2026meijergjets,
+  title         = {Fast and accurate numerical evaluation of {Meijer} {G}-functions at near and exact confluence via log-ratio jets},
+  author        = {Timon S. Gutleb},
+  year          = {2026},
+  eprint        = {2612.03037},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.NA},
+  doi           = {10.48550/arXiv.2612.03037},
+  url           = {https://arxiv.org/abs/2612.03037}
+}
+```
+
+To cite the software itself, use the archived release on Zenodo
+([10.5281/zenodo.19430426](https://doi.org/10.5281/zenodo.19430426), which resolves to the
+latest version; version-specific DOIs are listed there):
+
+```bibtex
+@software{gutleb2026meijergjl,
+  title     = {{MeijerG.jl}: Numerical evaluation of the {Meijer} {G}-function in {Julia}},
+  author    = {Timon S. Gutleb},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.19430426},
+  url       = {https://github.com/TSGut/MeijerG.jl}
+}
 ```
 
 ## Logo

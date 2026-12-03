@@ -4,6 +4,7 @@
 [![codecov](https://codecov.io/gh/TSGut/MeijerG.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/TSGut/MeijerG.jl)
 [![Docs](https://img.shields.io/badge/docs-latest-blue.svg)](https://timon.gutleb.com/MeijerG.jl/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19430426.svg)](https://doi.org/10.5281/zenodo.19430426)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.03037-b31b1b.svg)](https://arxiv.org/abs/2612.03037)
 
 A Julia package for computing the **Meijer G-function** defined by the Mellin-Barnes integral
 
@@ -25,7 +26,7 @@ The package is built on top of
 [Gamma.jl](https://github.com/JuliaMath/Gamma.jl) and supports **arbitrary Julia numeric types**: pass `Float64`, `Complex{Float64}` for standard
 double precision or `BigFloat`, `Complex{BigFloat}` for arbitrary-precision results.
 
-The default algorithm uses **special-case reductions** when available, guarded **log-ratio jets** for supported active-pole confluence, **Slater expansions** for the ordinary residue path, and numerical contour integration as a fallback. See the [math notes](https://timon.gutleb.com/MeijerG.jl/dev/math/) in the docs for details.
+The default algorithm uses **special-case reductions** when available, guarded **log-ratio jets** for supported active-pole confluence ([Gutleb, 2026](https://arxiv.org/abs/2612.03037)), **Slater expansions** for the ordinary residue path, and numerical contour integration as a fallback. See the [math notes](https://timon.gutleb.com/MeijerG.jl/dev/math/) in the docs for details.
 
 <table>
 <tr>
@@ -54,6 +55,7 @@ Complex phase portraits of $G_{3,3}^{2,1}\!\left(z\,\middle|\,\frac{1}{7}+0.2\co
 - [Formatter](#formatter)
 - [Interface](#interface)
 - [Power-user API](#power-user-api)
+- [Citing](#citing)
 - [References](#references)
 
 ## Installation
@@ -150,7 +152,39 @@ meijerg_contour(a_left, a_right, b_left, b_right, z; kwargs...) -> Number
 Direct numerical Mellin-Barnes contour integration. See the docs for details.
 In production use, please use `meijerg()`. Use `meijerg_contour` or the other standalone options for specific workflows if you know what you are doing.
 
+## Citing
+
+If you use `MeijerG.jl` in your research, please cite the method paper describing the log-ratio jet treatment of confluent and near-confluent poles:
+
+```bibtex
+@misc{gutleb2026meijergjets,
+  title         = {Fast and accurate numerical evaluation of {Meijer} {G}-functions at near and exact confluence via log-ratio jets},
+  author        = {Timon S. Gutleb},
+  year          = {2026},
+  eprint        = {2612.03037},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.NA},
+  doi           = {10.48550/arXiv.2612.03037},
+  url           = {https://arxiv.org/abs/2612.03037}
+}
+```
+
+To cite the software itself, use the archived release on Zenodo ([10.5281/zenodo.19430426](https://doi.org/10.5281/zenodo.19430426), which resolves to the latest version; version-specific DOIs are listed there):
+
+```bibtex
+@software{gutleb2026meijergjl,
+  title     = {{MeijerG.jl}: Numerical evaluation of the {Meijer} {G}-function in {Julia}},
+  author    = {Timon S. Gutleb},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.19430426},
+  url       = {https://github.com/TSGut/MeijerG.jl}
+}
+```
+
 ## References
+
+- T. S. Gutleb, *Fast and accurate numerical evaluation of Meijer G-functions at near and exact confluence via log-ratio jets*, [arXiv:2612.03037](https://arxiv.org/abs/2612.03037) (2026)
 
 - [DLMF (Meijer G section)](https://dlmf.nist.gov/16)
 - [Wolfram Functions Site (Meijer G)](https://functions.wolfram.com/HypergeometricFunctions/MeijerG/)

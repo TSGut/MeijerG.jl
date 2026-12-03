@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use MeijerG.jl in your research, please cite the archived software using the metadata below."
+message: "If you use MeijerG.jl in your research, please cite the method paper (preferred citation below) and, where appropriate, the archived software using the metadata below."
 title: "MeijerG.jl: Numerical evaluation of the Meijer G-function in Julia"
 type: software
 authors:
@@ -22,3 +22,18 @@ abstract: >-
   G-function using a guarded polyalgorithm of special-function reductions,
   Slater residue expansions, confluence-aware evaluation, and numerical
   Mellin-Barnes contour integration.
+preferred-citation:
+  type: article
+  title: "Fast and accurate numerical evaluation of Meijer G-functions at near and exact confluence via log-ratio jets"
+  authors:
+    - family-names: Gutleb
+      given-names: Timon S.
+      affiliation: University of Leeds
+  year: 2026
+  journal: "arXiv preprint"
+  doi: 10.48550/arXiv.2612.03037
+  url: "https://arxiv.org/abs/2612.03037"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.03037"
+      description: arXiv identifier

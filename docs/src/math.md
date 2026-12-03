@@ -27,7 +27,8 @@ When poles in the selected residue family are confluent, meaning integer-separat
 parameters in the active set, Slater's hypergeometric series expansion fails.
 `MeijerG.jl` evaluates supported active-pole confluence by log-ratio jets, which
 group the colliding residue streams coefficient-wise and avoid subtracting
-singular Slater terms. If this fails, the package uses contour integration.
+singular Slater terms. The method and its analysis are described in
+[Gutleb (2026)](https://arxiv.org/abs/2612.03037). If this fails, the package uses contour integration.
 
 ## Slater's Lower Expansion
 
@@ -91,7 +92,11 @@ Before computation, the implementation removes cancelling $\Gamma$ factors:
 When residue-based expansions (Slater lower/upper) encounter confluent poles the associated $\Gamma$ denominators vanish and the standard expansion formula becomes indeterminate. 
 
 The default evaluator handles validated exact and near active-pole confluence
-with log-ratio jets. The exact limit agrees with the corresponding Laurent
+with log-ratio jets, following [Gutleb (2026)](https://arxiv.org/abs/2612.03037). The paper
+derives the jets, proves first-order convergence to the exact-confluence limit
+and preservation of the Slater tail rate, and introduces the series-level
+condition number used to decide when a sum is re-evaluated in double-double
+arithmetic (see [Working precision](@ref)). The exact limit agrees with the corresponding Laurent
 residue/log-polynomial value, while the punctured near-confluent path computes
 the divided log-ratio of paired residue coefficients directly. Within `meijerg` this
 path is guarded. Unsupported multiplicities, overlapping clusters, and
@@ -104,5 +109,6 @@ power users.
 
 ## References
 
+- T. S. Gutleb (2026), *Fast and accurate numerical evaluation of Meijer G-functions at near and exact confluence via log-ratio jets*: [arXiv:2612.03037](https://arxiv.org/abs/2612.03037)
 - [DLMF §16.17](https://dlmf.nist.gov/16.17)
 - Slater, L.J. (1966), *Generalized Hypergeometric Functions*: [archive link](https://archive.org/details/generalizedhyper0000unse)

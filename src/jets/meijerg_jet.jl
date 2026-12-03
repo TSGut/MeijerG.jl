@@ -36,6 +36,10 @@ Inputs without a cluster the jets support throw an `ArgumentError`. This include
 in BigFloat (see `meijerg_laurent` for exact ones). A supported cluster whose series
 fails to converge throws an `ErrorException`.
 
+# References
+T. S. Gutleb, *Fast and accurate numerical evaluation of Meijer G-functions at near and
+exact confluence via log-ratio jets*, [arXiv:2612.03037](https://arxiv.org/abs/2612.03037) (2026).
+
 # See Also
 - `meijerg`: Main public API with reductions, certified jets and contour fallback
 - `meijerg_slater`: Raw separated Slater expansion
